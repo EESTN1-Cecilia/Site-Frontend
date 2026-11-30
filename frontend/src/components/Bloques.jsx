@@ -1,13 +1,35 @@
+import { useState } from "react";
 import { Icon } from "@iconify/react";
 import Texto, { Imagen } from "./Texto.jsx";
 import { esLinkValido } from "../links.js";
 
 const DUENO = "/panel/publicaciones";
 
+/* Foto del cuerpo: se muestra entera, sin recortar. Si es vertical queda al
+   costado del texto (alternando lados) y si es apaisada ocupa el ancho. */
+function Figura({ id, bloque, lado }) {
+  const [vertical, setVertical] = useState(false);
+
+  return (
+    <figure
+      className={`nota__figura ${bloque.marco ? "nota__figura--marco" : ""} ${
+        vertical ? `nota__figura--lateral nota__figura--${lado}` : ""
+      }`}
+      onLoad={(e) => {
+        const img = e.target;
+        if (img.naturalHeight > img.naturalWidth * 1.1) setVertical(true);
+      }}
+    >
+      <Imagen id={id} dueno={DUENO} src={bloque.url} alt={bloque.epigrafe || ""} />
+      {bloque.epigrafe && <figcaption>{bloque.epigrafe}</figcaption>}
+    </figure>
+  );
+}
+
 /* Cuerpo de una publicación. Cada bloque se puede editar en el lugar desde el
    editor de páginas; los cambios vuelven a la publicación al publicar. */
 export default function Bloques({ pub, bloques = [] }) {
-  return bloques.map((bloque) => {
+  return bloques.map((bloque, indice) => {
     const id = `pub:${pub.id}:bloque:${bloque.id}`;
 
     if (bloque.tipo === "titulo") {
@@ -27,12 +49,8 @@ export default function Bloques({ pub, bloques = [] }) {
     }
 
     if (bloque.tipo === "imagen") {
-      return (
-        <figure className={`nota__figura ${bloque.marco ? "nota__figura--marco" : ""}`} key={bloque.id}>
-          <Imagen id={id} dueno={DUENO} src={bloque.url} alt={bloque.epigrafe || ""} />
-          {bloque.epigrafe && <figcaption>{bloque.epigrafe}</figcaption>}
-        </figure>
-      );
+      const lado = bloques.slice(0, indice).filter((b) => b.tipo === "imagen").length % 2 ? "izq" : "der";
+      return <Figura key={bloque.id} id={id} bloque={bloque} lado={lado} />;
     }
 
     /* Botón que lleva a otro sitio (un formulario, un documento). Sin una
