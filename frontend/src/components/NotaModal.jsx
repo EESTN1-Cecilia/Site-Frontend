@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { Icon } from "@iconify/react";
 import Texto, { Dato, Imagen } from "./Texto.jsx";
@@ -31,6 +31,7 @@ export default function NotaModal({ novedad, lista, fecha, onCambiar, onCerrar }
   const cerrar = useRef(onCerrar);
   cerrar.current = onCerrar;
 
+  const [ancha, setAncha] = useState(false);
   const bloques = novedad.bloques || [];
   const portadaIndice = bloques.findIndex((b) => b.tipo === "imagen");
   const portada = portadaIndice >= 0 ? bloques[portadaIndice] : null;
@@ -195,7 +196,10 @@ export default function NotaModal({ novedad, lista, fecha, onCambiar, onCerrar }
             </header>
 
             {portada && (
-              <figure className={`nota-modal__portada ${portada.marco ? "nota-modal__portada--marco" : ""}`}>
+              <figure
+                className={`nota-modal__portada ${portada.marco || ancha ? "nota-modal__portada--marco" : ""}`}
+                onLoad={(e) => setAncha(e.target.naturalWidth > e.target.naturalHeight * 2.2)}
+              >
                 <div className="nota-modal__portada-marco">
                   <Imagen id={clave(`bloque:${portada.id}`)} dueno={DUENO} src={portada.url} alt={portada.epigrafe || ""} />
                   {novedad.borrador && <span className="nota__sello">SIN PUBLICAR</span>}
