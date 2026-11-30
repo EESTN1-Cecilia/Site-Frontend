@@ -154,6 +154,7 @@ export default function Login({ motivo }) {
           <p className="login__ayuda">
             ¿Problemas para entrar? Acercate a secretaría con tu DNI.
           </p>
+
         </form>
       </section>
     </main>
