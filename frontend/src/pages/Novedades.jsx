@@ -33,6 +33,7 @@ function Nota({ novedad, destacada, onAbrir }) {
   const resumen = cuerpo.find((b) => b.tipo === "parrafo");
   const links = cuerpo.filter((b) => b.tipo === "link");
   const clave = (resto) => `pub:${novedad.id}:${resto}`;
+  const [ancha, setAncha] = useState(false);
 
   return (
     <article
@@ -41,7 +42,11 @@ function Nota({ novedad, destacada, onAbrir }) {
       }`}
     >
       {portada && (
-        <div className={`nota__foto nota__foto--abre ${portada.tarjeta ? "nota__foto--marco" : ""}`} onClick={() => onAbrir(novedad.id)}>
+        <div
+          className={`nota__foto nota__foto--abre ${portada.tarjeta || ancha ? "nota__foto--marco" : ""}`}
+          onClick={() => onAbrir(novedad.id)}
+          onLoad={(e) => setAncha(e.target.naturalWidth > e.target.naturalHeight * 2.2)}
+        >
           <Imagen id={clave(`bloque:${portada.id}`)} dueno={PUBLICACIONES} src={portada.tarjeta || portada.url} />
           {novedad.borrador && <span className="nota__sello">SIN PUBLICAR</span>}
         </div>
