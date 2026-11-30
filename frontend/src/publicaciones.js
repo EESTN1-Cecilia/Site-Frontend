@@ -16,6 +16,13 @@ import mirtpCollage from "./assets/images/mirtp-collage.webp";
 import mirtpZuriRobot from "./assets/images/mirtp-zuri-robot.webp";
 import mirtpAirsenseEquipo from "./assets/images/mirtp-airsense-equipo.webp";
 import mirtpAirsenseDispositivo from "./assets/images/mirtp-airsense-dispositivo.webp";
+import bridgestoneSalida from "./assets/images/bridgestone-salida.webp";
+import infoPlano from "./assets/images/informatica-plano.webp";
+import infoCerradura from "./assets/images/informatica-cerradura.webp";
+import infoGuante from "./assets/images/informatica-guante.webp";
+import infoAirsense from "./assets/images/informatica-airsense.webp";
+import infoGarena from "./assets/images/informatica-garena.webp";
+import infoVpn from "./assets/images/informatica-vpn.webp";
 
 /* Imágenes ya cargadas en el sitio, para elegir sin subir nada. */
 export const biblioteca = [
@@ -116,6 +123,65 @@ const FOTO = "Foto: El Diario Sur";
 /* Un bloque con id terminado en "-soloNota" se ve dentro de la nota abierta y no en la tarjeta. */
 
 const deLaPrensa = [
+  {
+    id: "n13",
+    titulo: "Del aula al trabajo real: los proyectos de Informática de 2026 en la E.E.S.T. N.° 1",
+    categoria: "Proyectos",
+    fecha: "2026-11-27",
+    bloques: [
+      { tipo: "imagen", url: bridgestoneSalida, tarjeta: bridgestoneSalida, epigrafe: "Estudiantes de Informática de la Técnica N.º 1 durante una salida educativa." },
+      { tipo: "parrafo", texto: "Durante el ciclo lectivo 2026, en los talleres, laboratorios y aulas de la E.E.S.T. N.° 1 \"Cecilia Berdichevsky\" (Monte Grande, Esteban Echeverría), los estudiantes del Ciclo Superior de la especialidad Informática desarrollaron proyectos integradores que partieron de observar problemas cotidianos y transformarlos en soluciones reales de tecnología, seguridad, conectividad y cuidado de la salud. Acompañados por los docentes Pablo Gareis y Marcos Correia, los equipos no solo diseñaron sistemas, páginas web, redes sociales en funcionamiento y carpetas técnicas a lo largo del año, sino que también construyeron sus propios dispositivos y prototipos —como sistemas de alarma, cerraduras inteligentes, un guante traductor de lengua de señas, un medidor ambiental y un dispensador automático de medicamentos con red privada— para presentarlos funcionando en vivo ante toda la comunidad educativa y las familias en la Expo Técnica 2026, demostrando las capacidades adquiridas en su formación." },
+      { tipo: "titulo", texto: "Bridge Arcson: sistema de seguridad, gestión y maqueta de la empresa" },
+      { tipo: "parrafo", texto: "El equipo de Bridge Arcson (integrado por estudiantes de 7.° 1.ª: Andre Gutierrez, Gustavo Estevez, Sofia Balcazar, Martin Clemente, Camila Honorio, Roman Altamirano, Nicolas Gutierrez y Cesar Lopez) desarrolló una empresa de seguridad tecnológica para comercios que instala cámaras, sensores de movimiento y cerraduras inteligentes, con alertas al celular, aplicación de control y registro de eventos. Además del sistema de gestión para organizar pedidos, técnicos, stock y reclamos, los alumnos construyeron el prototipo operativo y una maqueta a escala de toda la sede con sus oficinas, pasillos, matafuegos, señales de seguridad y distribución de red." },
+      { tipo: "imagen", url: infoPlano, epigrafe: "Plano de la empresa de Bridge Arcson, pasado a escala 1:45 para la maqueta." },
+      { tipo: "parrafo", texto: "Para llevarlo adelante, diseñaron el plano de la empresa y lo pasaron a escala 1:45 sobre bases de telgopor y cartón, sumando paredes, puertas, muebles, matafuegos según el sector y señales de prevención y evacuación. En paralelo, armaron el sistema de gestión, las reglas de seguridad y los cálculos para optimizar los traslados y tiempos de los técnicos. Durante la exposición, Andrés Gutiérrez presentó en vivo el funcionamiento del kit Arson Bridge IoT: \"Mostramos un sistema de seguridad con sensor de movimiento, una cámara y un cerrojo de muestra que se puede abrir con tarjeta o desde la aplicación, donde podés ver en tiempo real si está abierto o cerrado y mirar la grabación en vivo de la cámara desde cualquier lugar\"." },
+      { tipo: "titulo", texto: "Cerradura Inteligente DigitalRed" },
+      { tipo: "parrafo", texto: "El proyecto Cerradura Inteligente DigitalRed (desarrollado por Florencia Pereyra y Franco Ramirez en 7.° 1.ª) consistió en crear un sistema de control de acceso que permite abrir una puerta acercando una tarjeta o desde una página web en funcionamiento. La propuesta ofreció una alternativa más práctica y ordenada que las llaves tradicionales, permitiendo saber quién entró, verificar horarios y habilitar o quitar permisos con facilidad." },
+      { tipo: "imagen", url: infoCerradura, epigrafe: "La Cerradura Inteligente DigitalRed en funcionamiento." },
+      { tipo: "parrafo", texto: "En su desarrollo, los alumnos conectaron un lector de tarjetas y una placa electrónica con conexión inalámbrica para activar una cerradura eléctrica de forma segura, separando la parte que controla la orden de la energía que mueve la cerradura. También desarrollaron la página web y la base de datos para guardar las tarjetas habilitadas y registrar cada ingreso. Al presentar el prototipo en la muestra, el equipo destacó la versatilidad del sistema: \"Presentamos este proyecto mediante una página web en la cual podés controlar accesos, verificar el horario en que se abrió la puerta, asignar permisos por usuario y abrir la cerradura tanto con tarjetas únicas como directamente desde la web\"." },
+      { tipo: "titulo", texto: "Nexored y el guante traductor NovaGlove" },
+      { tipo: "parrafo", texto: "La Carpeta de Campo Nexored (desarrollada por Lautaro Espinosa, Iván Machuca, Thiago Gómez, Thiara Recalde y Valeria Salas) presentó una empresa dedicada a redes, conectividad, cámaras y montaje eléctrico seguro para escuelas, comercios y PyMEs, acompañada por su plataforma web y redes sociales activas. El proyecto incluyó el diseño de un aula de informática de 24 puestos con circuitos eléctricos separados, normas de orden y seguridad, sistema de gestión y cálculos para organizar los trabajos técnicos." },
+      { tipo: "parrafo", texto: "Dentro de su línea de innovación, el equipo desarrolló NovaGlove, un guante traductor de la Lengua de Señas Argentina (LSA) pensado para facilitar la comunicación diaria entre personas sordas y oyentes. Trabajado en el laboratorio entre mayo y junio de 2026, el prototipo utiliza sensores que miden cómo se doblan los dedos y cómo se inclina la mano, dentro de una carcasa impresa en 3D, para traducir señas en tiempo real. Durante la Expo Técnica, Lautaro Espinosa, Thiara Recalde, Valeria Salas, Iván Machuca y Thiago Gómez contaron la doble apuesta del proyecto: \"Además de hacer instalaciones de redes y racks para escuelas y empresas, decidimos sacar NovaGlove, un guante con sensores de flexión que transmite el mensaje de manera inmediata para que una persona pueda comunicarse con otra que no sabe lengua de señas; y hoy también estuvimos a cargo de las cámaras del streaming en vivo del colegio para mostrar todos los proyectos de los alumnos\"." },
+      { tipo: "imagen", url: infoGuante, epigrafe: "Cómo funciona NovaGlove: de la mano a la voz." },
+      { tipo: "titulo", texto: "AirSense: monitoreo ambiental en espacios cerrados" },
+      { tipo: "parrafo", texto: "El proyecto AirSense (presentado en la Feria ACTE 2026 y en la Expo Técnica por Benjamín Novel, Martin Clemente, Gustavo Estévez y Nicolas Gutiérrez) nació para responder una pregunta concreta: si el aire, la temperatura, la humedad y el ruido de lugares cerrados como un aula son saludables sin que quienes están ahí lo perciban. El equipo desarrolló un dispositivo portátil con pantalla y batería recargable para medir estas condiciones en tiempo real y avisar si hace falta ventilar o bajar el ruido." },
+      { tipo: "imagen", url: infoAirsense, epigrafe: "El dispositivo AirSense." },
+      { tipo: "parrafo", texto: "Durante el año, los estudiantes pasaron de un primer armado de prueba conectado por cable a una versión portátil con pantalla de mayor lectura, batería recargable, sensor de calidad del aire y carcasa propia, sumando además una página web con panel en vivo e historial. En la exposición, Gustavo Estévez, Martín Clemente y Benjamín Novel explicaron el impacto del desarrollo: \"Nuestro dispositivo mide temperatura, humedad, ruido y pureza del aire, y envía esa información por Wi-Fi a una página web donde se ve en tiempo real, con historial y recomendaciones para concientizar sobre cómo estas condiciones afectan el bienestar y la concentración en las aulas\"." },
+      { tipo: "titulo", texto: "Garena Studio: instalación y seguridad de servidores web" },
+      { tipo: "parrafo", texto: "El proyecto Garena Studio (desarrollado por estudiantes de 7.° año de Informática: Sara Jara, Shirly Lovera, Soledad Fernández y Joaquín Arias) se enfocó en ofrecer soluciones de instalación, configuración y seguridad de servidores web para casas o empresas. La propuesta buscó acercar a cada cliente una atención personalizada para recomendar qué tipo de servidor conviene según su necesidad, contar con un sitio web propio y proteger los datos y el funcionamiento del servicio." },
+      { tipo: "imagen", url: infoGarena, epigrafe: "El stand de Garena Studio en la Expo Técnica." },
+      { tipo: "parrafo", texto: "En su desarrollo, el equipo dividió el trabajo para cubrir la imagen, la parte técnica y la protección: Sara Jara armó el logo y la identidad visual, Shirly Lovera trabajó en el área de instalación y asesoramiento según cada caso, Soledad Fernández participó en el armado de la página web y Joaquín Arias se ocupó de la seguridad del sitio y de las reglas de protección del servidor, sumando además folletos, su página en redes (@garenastudio) y una dinámica con ruleta y llaveros en la muestra. Como contaron durante la presentación: \"Nos encargamos de instalar y configurar servidores web; si querés tener tu propio servidor en tu casa o empresa, vamos con todo el equipamiento y lo instalamos\", mientras que en seguridad explicaron que el trabajo consiste en proteger el sitio y los servidores con cifrado y reglas claras para cuidar la información." },
+      { tipo: "titulo", texto: "Big Mountain VPN y Phill Dispenser" },
+      { tipo: "parrafo", texto: "Otro de los equipos de la especialidad presentó una doble propuesta tecnológica compuesta por Phill Dispenser, un sistema automático que dispensa pastillas de manera programada, y Big Mountain VPN, un desarrollo enfocado en la seguridad y privacidad al navegar por internet. El objetivo fue atender tanto el cuidado cotidiano de la salud mediante recordatorios precisos como la protección de los datos personales en la red." },
+      { tipo: "imagen", url: infoVpn, epigrafe: "Presentación de Big Mountain VPN." },
+      { tipo: "parrafo", texto: "Para el dispensador, los alumnos armaron un prototipo con un motor paso a paso, bandejas extraíbles numeradas, aviso sonoro, pantalla de configuración y botones para elegir cada medicamento, asignarle una ranura y liberarlo de forma programada o manual. Durante la muestra, los integrantes del equipo detallaron ambas soluciones y su carpeta digital accesible mediante código QR: \"Por un lado desarrollamos un sistema que dispensa pastillas de manera programada para facilitar la toma diaria, y por otro creamos Big Mountain VPN, que protege la ubicación y la información del usuario para que navegar por internet sea mucho más seguro\"." },
+      { tipo: "titulo", texto: "Cómo se construyó este recorrido: materias articuladas, salidas educativas y Expo Técnica" },
+      { tipo: "parrafo", texto: "Detrás de cada uno de estos desarrollos hubo un trabajo articulado entre tres espacios curriculares clave de la formación técnica: Modelos y Sistemas, Instalación, Mantenimiento y Reparación de Redes e Instalación, Mantenimiento y Reparación de Sistemas Computacionales, bajo la guía de los profesores Pablo Gareis y Marcos Correia. Unir estas materias permitió que los estudiantes dejaran de ver cada contenido por separado y entendieran cómo se planifica, se conecta, se arma y se sostiene un proyecto completo desde la idea inicial hasta su puesta en marcha." },
+      { tipo: "parrafo", texto: "A lo largo del último año, ese aprendizaje dentro de la escuela se potenció con las salidas educativas a empresas e instituciones de primer nivel como Nestlé, La Serenísima, Bridgestone, YPF y F+H. Recorrer estas plantas e instalaciones les dio a los alumnos un acercamiento real al mundo del trabajo: pudieron observar cómo se organizan los procesos productivos, cómo funcionan las redes y sistemas a gran escala y qué importancia tienen la seguridad, el orden y la planificación. Esa experiencia directa no solo amplió su mirada profesional, sino que también les aportó una visión más clara y madura para encarar, corregir y enriquecer sus propios proyectos escolares." },
+      { tipo: "parrafo", texto: "Todo ese camino culminó con el armado físico de los dispositivos, la puesta en marcha de sus páginas web y redes sociales y su presentación en la Expo Técnica 2026. Ver en funcionamiento el sistema de seguridad, la cerradura inteligente, el guante traductor, el monitor ambiental y el dispensador de medicamentos permitió que compañeros, docentes y familias pudieran comprobar en vivo el resultado de meses de prueba y error, dejando en evidencia las capacidades técnicas, la creatividad y el compromiso de cada estudiante al cierre de su etapa secundaria." },
+    ],
+  },
+  {
+    id: "n14",
+    titulo: "Expotécnica 2026: los inventos y desarrollos de los alumnos",
+    categoria: "Proyectos",
+    fecha: "2026-11-20",
+    bloques: [
+      { tipo: "imagen", url: `${CDN}01a1fa90-dad3-719b-b495-8accc4fe50c5/hero.avif?v=mwpetchx`, epigrafe: `La Expotécnica tuvo lugar el viernes 20 de noviembre. ${FOTO}` },
+      { tipo: "parrafo", texto: "La Escuela de Educación Secundaria Técnica N.º 1 de Esteban Echeverría, en Monte Grande, realizó su Expotécnica 2026 con proyectos de robótica, programación, informática y automatización creados por los estudiantes." },
+      { tipo: "titulo", texto: "Una pinza robótica para juntar residuos" },
+      { tipo: "parrafo", texto: "Alex presentó una pinza robótica que se controla por Bluetooth y sirve para recoger basura sin tocarla con las manos, evitando cortes con objetos como vidrios rotos. Usa servomotores para girar y para abrir y cerrar la pinza, y su autor piensa seguir mejorándola." },
+      { tipo: "titulo", texto: "Una casa inteligente y sustentable" },
+      { tipo: "parrafo", texto: "Victoria y sus compañeros construyeron una casa que se alimenta con paneles solares: la energía carga baterías que alimentan el circuito, y una placa Arduino actúa como controlador central, recibiendo señales y encendiendo o apagando motores. Un docente propuso el trabajo; lo empezaron varios meses antes de la muestra y el armado, con la programación y la instalación de los componentes, les llevó unos dos meses." },
+      { tipo: "imagen", url: `${CDN}01a1fa99-bbdf-7655-91c0-5940d52f19d5/hero.webp?v=mwpf5jxm`, epigrafe: "Maqueta con interior, cocina y escalera." },
+      { tipo: "titulo", texto: "Fútbol robótico y competencias" },
+      { tipo: "parrafo", texto: "El docente e ingeniero Oscar González explicó que los estudiantes de tercer año participan del programa de fútbol robótico de la Red de Robótica de la Provincia de Buenos Aires, que propone un desafío distinto para cada año. Este año la escuela compitió en la Copa Robótica, la Roboliga y la Liga Nacional de Fútbol Robótico." },
+      { tipo: "imagen", url: `${CDN}01a1fa95-10ee-7640-9ed8-f8330324a8ea/hero.webp`, epigrafe: "Un alumno sigue a su robot en un torneo de robótica." },
+      { tipo: "destacado", texto: "Según los estudiantes, el equipo llegó a semifinales o finales en cada una de las competencias." },
+      { tipo: "parrafo", texto: "González remarcó que construir un robot es un trabajo de toda la escuela, desde la dirección hasta los docentes de cada materia, y que el robot es el resultado final de ese esfuerzo." },
+      { id: "n14-soloNota", tipo: "link", texto: "Leer la nota original en El Diario Sur", url: "https://www.eldiariosur.com/articulos/expotecnica-2026-en-monte-grande-asi-son-los-inventos-y-desarrollos-tecnologicos-de-los-alumnos" },
+    ],
+  },
   {
     id: "n12",
     titulo: "Mi ETP Región 5",
@@ -295,7 +361,7 @@ const sanear = (datos) =>
 /* Las notas de la prensa se ponen una sola vez (y de nuevo si se corrige su
    texto: sube el número de versión) en la lista que ya guardó este navegador;
    si después se borran, no vuelven. */
-const CLAVE_PRENSA = "tec1-publicaciones-prensa-12";
+const CLAVE_PRENSA = "tec1-publicaciones-prensa-13";
 
 const conNotasDeLaPrensa = (guardada) => {
   if (leerLocal(CLAVE_PRENSA)) return guardada;
