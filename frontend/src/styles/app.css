@@ -993,7 +993,6 @@ img {
 .footer {
   background: var(--bordo-oscuro);
   padding: clamp(48px, 7vw, 72px) 0 clamp(28px, 4vw, 36px);
-  margin-top: 20px;
 }
 
 .footer__grid {

@@ -1,0 +1,480 @@
+/* Estilos de la página "Descargar aplicación" (Prece Digital).
+   Usa las clases generales de app.css / paginas.css y agrega sólo lo propio. */
+
+.descarga__hero .chip--logo img {
+  border-radius: 50%;
+  background: var(--blanco);
+  object-fit: contain;
+  padding: 2px;
+}
+
+.descarga__hero .pagina__bajada {
+  position: relative;
+  z-index: 1;
+}
+
+/* ---------- Tarjeta de descarga ---------- */
+.descarga__principal {
+  padding-top: clamp(32px, 5vw, 60px);
+}
+
+.apk {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(20px, 3.4vw, 44px);
+  padding: clamp(24px, 4vw, 44px);
+  border: 1px solid var(--gris-claro);
+  border-radius: 24px;
+  background: var(--tarjeta);
+  box-shadow: 0 18px 40px -32px rgba(92, 15, 15, 0.55);
+}
+
+.apk__icono {
+  width: clamp(82px, 11vw, 124px);
+  height: clamp(82px, 11vw, 124px);
+  padding: 12px;
+  border-radius: 24px;
+  background: var(--blanco);
+  box-shadow: 0 10px 26px -16px rgba(92, 15, 15, 0.5);
+}
+
+.apk__icono img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.apk__datos .chip {
+  margin-bottom: 12px;
+}
+
+.apk__titulo {
+  color: var(--bordo-oscuro);
+  font-size: clamp(24px, 3.2vw, 34px);
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.apk__texto {
+  margin-top: 10px;
+  max-width: 52ch;
+  color: var(--gris-oscuro);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.apk__ficha {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 24px;
+  margin: 20px 0 0;
+}
+
+.apk__ficha div {
+  min-width: 96px;
+}
+
+.apk__ficha dt {
+  color: var(--rojo-secundario);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+}
+
+.apk__ficha dd {
+  margin: 3px 0 0;
+  color: var(--bordo-oscuro);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.apk__accion {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  max-width: 240px;
+}
+
+.apk__boton {
+  width: 100%;
+  justify-content: center;
+  padding: 16px 24px;
+  font-weight: 600;
+}
+
+.apk__ayuda {
+  color: var(--gris-medio);
+  font-size: 12px;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.descarga__huella {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  margin-top: 18px;
+  color: var(--gris-medio);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.descarga__huella svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+  color: var(--rojo-institucional);
+}
+
+.descarga__huella code {
+  word-break: break-all;
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 11px;
+  letter-spacing: 0.3px;
+}
+
+/* ---------- Tutorial ---------- */
+.descarga-app .linea {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-auto-rows: 1fr;
+}
+
+.descarga-app .linea__titulo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.descarga-app .linea__titulo svg {
+  flex-shrink: 0;
+  color: var(--rojo-institucional);
+}
+
+@media (min-width: 1200px) {
+  .descarga-app .linea__item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    padding: clamp(16px, 1.5vw, 20px);
+  }
+
+  .descarga-app .linea__numero {
+    width: 36px;
+    height: 36px;
+    border-radius: 11px;
+  }
+
+  .descarga-app .linea__titulo {
+    font-size: 15px;
+    line-height: 1.3;
+  }
+
+  .descarga-app .linea__texto {
+    font-size: 13px;
+    line-height: 1.5;
+  }
+}
+
+@media (min-width: 901px) and (max-width: 1199px) {
+  .descarga-app .linea {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  .descarga-app .linea__item {
+    grid-column: span 2;
+    margin-inline: clamp(6px, 0.75vw, 10px);
+  }
+
+  .descarga-app .linea__item:nth-child(4) {
+    grid-column: 2 / span 2;
+  }
+
+  .descarga-app .linea__item:nth-child(5) {
+    grid-column: 4 / span 2;
+  }
+}
+
+/* ---------- Permisos ---------- */
+.descarga__permisos .mini {
+  position: relative;
+}
+
+.descarga__etiqueta {
+  margin-top: 14px;
+  color: var(--rojo-secundario);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.1px;
+  text-transform: uppercase;
+}
+
+.descarga__permisos .mini__titulo {
+  margin-top: 4px;
+}
+
+.descarga__no-pide {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 24px;
+  padding: 14px 18px;
+  border-left: 3px solid var(--rojo-institucional);
+  border-radius: 0 12px 12px 0;
+  background: var(--tarjeta);
+  color: var(--bordo-oscuro);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.descarga__no-pide svg {
+  flex-shrink: 0;
+  color: var(--rojo-institucional);
+}
+
+/* ---------- Play Protect ---------- */
+.descarga__play {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(28px, 5vw, 72px);
+  align-items: start;
+}
+
+.descarga__play .texto {
+  margin-top: clamp(18px, 3vw, 28px);
+  max-width: 60ch;
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.descarga__alerta {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: 22px;
+  padding: 16px 18px;
+  border-radius: 14px;
+  background: var(--rojo-claro);
+  color: var(--bordo-oscuro);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.descarga__alerta svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.descarga__pasos-play {
+  list-style: none;
+  margin: 0;
+  padding: clamp(24px, 3vw, 34px);
+  border: 1px solid var(--gris-claro);
+  border-radius: 20px;
+  background: var(--blanco);
+  display: grid;
+  gap: 20px;
+}
+
+.descarga__pasos-play li {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.descarga__pasos-play span {
+  flex-shrink: 0;
+  width: 30px;
+  height: 30px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  background: var(--rojo-claro);
+  color: var(--rojo-institucional);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.descarga__pasos-play p {
+  color: var(--gris-oscuro);
+  font-size: 14px;
+  line-height: 1.65;
+}
+
+.descarga__pasos-play strong {
+  color: var(--bordo-oscuro);
+  font-weight: 600;
+}
+
+/* ---------- Preguntas frecuentes ---------- */
+.descarga__faq {
+  display: grid;
+  gap: 10px;
+  margin-top: clamp(28px, 4vw, 42px);
+}
+
+.descarga__duda {
+  border: 1px solid var(--gris-claro);
+  border-radius: 14px;
+  background: var(--tarjeta);
+  overflow: hidden;
+}
+
+.descarga__duda[open] {
+  border-color: var(--rojo-claro);
+  background: var(--blanco);
+}
+
+.descarga__duda summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 20px;
+  cursor: pointer;
+  list-style: none;
+  color: var(--bordo-oscuro);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.descarga__duda summary::-webkit-details-marker {
+  display: none;
+}
+
+.descarga__duda summary svg {
+  flex-shrink: 0;
+  color: var(--rojo-institucional);
+  transition: transform 180ms ease;
+}
+
+.descarga__duda[open] summary svg {
+  transform: rotate(180deg);
+}
+
+.descarga__duda summary:focus-visible {
+  outline: 2px solid var(--rojo-institucional);
+  outline-offset: -2px;
+}
+
+.descarga__duda p {
+  padding: 0 20px 20px;
+  max-width: 90ch;
+  color: var(--gris-oscuro);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+/* ---------- Cierre ---------- */
+.descarga__contacto {
+  padding: clamp(48px, 7vw, 76px) 0;
+  background: linear-gradient(140deg, var(--bordo-oscuro), var(--rojo-institucional));
+  color: var(--blanco);
+}
+
+.descarga__contacto > .contenedor {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: clamp(24px, 5vw, 60px);
+}
+
+.descarga__contacto .chip {
+  margin-bottom: 16px;
+}
+
+.descarga__boton-claro {
+  flex-shrink: 0;
+  background: var(--blanco);
+  color: var(--bordo-oscuro);
+}
+
+.descarga__boton-claro:hover {
+  background: var(--rojo-claro);
+  transform: none;
+}
+
+@media (max-width: 900px) {
+  .descarga-app .linea {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .descarga-app .linea__item {
+    grid-column: auto;
+    margin-inline: 0;
+  }
+
+  .descarga-app .linea__item:nth-child(4),
+  .descarga-app .linea__item:nth-child(5) {
+    grid-column: auto;
+  }
+
+  .descarga-app .linea__item:last-child {
+    grid-column: 1 / -1;
+    width: calc(50% - clamp(7px, 1vw, 10px));
+    justify-self: center;
+  }
+
+  .apk {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .apk__accion {
+    grid-column: 1 / -1;
+    max-width: none;
+  }
+
+  .descarga__play {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 620px) {
+  .descarga-app .linea {
+    grid-template-columns: 1fr;
+    grid-auto-rows: auto;
+  }
+
+  .descarga-app .linea__item {
+    grid-column: auto;
+    margin-inline: 0;
+  }
+
+  .descarga-app .linea__item:nth-child(4),
+  .descarga-app .linea__item:nth-child(5) {
+    grid-column: auto;
+  }
+
+  .descarga-app .linea__item:last-child {
+    width: auto;
+  }
+
+  .apk {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    text-align: center;
+  }
+
+  .apk__datos .chip {
+    margin-inline: auto;
+  }
+
+  .apk__ficha {
+    justify-content: center;
+  }
+
+  .apk__accion {
+    width: 100%;
+  }
+
+  .descarga__contacto > .contenedor {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .descarga__huella {
+    flex-direction: column;
+    gap: 4px;
+  }
+}
