@@ -229,6 +229,11 @@ img {
   .hero__scroll::before {
     animation: none;
   }
+
+  .hero__contenido--apk,
+  .hero__app-logo {
+    animation: none;
+  }
 }
 
 /* 94px = 20px de aire bajo el header + 74px de la fila del aviso de scroll
@@ -243,6 +248,23 @@ img {
   border-radius: clamp(18px, 2vw, 28px);
   overflow: hidden;
   background: var(--bordo-oscuro);
+}
+
+.hero__card--apk {
+  background: linear-gradient(125deg, #5c0f0f, #8b1e1e 58%, #a62b2b);
+}
+
+.hero__card--apk::before {
+  content: "";
+  position: absolute;
+  top: -38%;
+  right: 2%;
+  width: clamp(300px, 42vw, 600px);
+  aspect-ratio: 1;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 50%;
+  box-shadow: 0 0 0 34px rgba(255, 255, 255, 0.035), 0 0 0 78px rgba(255, 255, 255, 0.025);
+  pointer-events: none;
 }
 
 .hero__img {
@@ -265,6 +287,108 @@ img {
   flex-direction: column;
   justify-content: center;
   align-items: flex-start;
+}
+
+.hero__contenido--apk {
+  padding-right: clamp(260px, 32vw, 420px);
+}
+
+.hero__contenido--apk .hero__titulo {
+  max-width: 13ch;
+}
+
+.hero__contenido--apk {
+  animation: hero-aparece 450ms ease both;
+}
+
+.hero__app-logo {
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  right: clamp(36px, 8vw, 120px);
+  width: clamp(180px, 21vw, 280px);
+  height: clamp(180px, 21vw, 280px);
+  padding: clamp(20px, 3vw, 34px);
+  border-radius: 50%;
+  background: var(--blanco);
+  box-shadow: 0 24px 60px rgba(35, 4, 4, 0.3);
+  object-fit: contain;
+  transform: translateY(-50%);
+  animation: hero-aparece-logo 550ms ease both;
+}
+
+@keyframes hero-aparece {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes hero-aparece-logo {
+  from {
+    opacity: 0;
+    transform: translateY(calc(-50% + 12px));
+  }
+  to {
+    opacity: 1;
+    transform: translateY(-50%);
+  }
+}
+
+.hero__controles {
+  position: absolute;
+  z-index: 3;
+  right: clamp(18px, 3vw, 30px);
+  bottom: clamp(16px, 2.5vw, 26px);
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 5px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 999px;
+  background: rgba(57, 8, 8, 0.54);
+  backdrop-filter: blur(8px);
+}
+
+.hero__control,
+.hero__indicador {
+  display: grid;
+  width: 36px;
+  height: 36px;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 50%;
+  color: var(--blanco);
+  transition: background-color 180ms ease;
+}
+
+.hero__control:hover,
+.hero__indicador:hover {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.hero__indicador::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.55);
+  transition: width 180ms ease, background-color 180ms ease;
+}
+
+.hero__indicador[aria-pressed="true"]::before {
+  width: 18px;
+  background: var(--blanco);
+}
+
+.hero__control:focus-visible,
+.hero__indicador:focus-visible {
+  outline: 2px solid var(--blanco);
+  outline-offset: 2px;
 }
 
 /* Velo bordó: opaco donde va el texto, se abre hacia la foto */
@@ -993,7 +1117,6 @@ img {
 .footer {
   background: var(--bordo-oscuro);
   padding: clamp(48px, 7vw, 72px) 0 clamp(28px, 4vw, 36px);
-  margin-top: 20px;
 }
 
 .footer__grid {
@@ -1504,6 +1627,25 @@ img {
   .hero__contenido {
     padding-top: 40px;
     padding-bottom: 40px;
+  }
+
+  .hero__contenido--apk {
+    padding: 40px 20px 82px;
+  }
+
+  .hero__contenido--apk .hero__titulo {
+    font-size: clamp(32px, 8vw, 42px);
+  }
+
+  .hero__app-logo {
+    display: none;
+  }
+
+  .hero__controles {
+    right: auto;
+    bottom: 12px;
+    left: 50%;
+    transform: translateX(-50%);
   }
 
   .hero__chip {
