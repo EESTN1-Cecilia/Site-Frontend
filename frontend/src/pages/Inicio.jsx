@@ -19,6 +19,7 @@ import { ir } from "../router.js";
 
 const destinos = ["ciclo-basico", "informatica", "programacion"];
 const PROGRAMAS = "/panel/programas";
+const SCHOOL_LOGO_URL = `${import.meta.env.BASE_URL}logo-escuela.png`;
 
 /* Contenido original de la portada. Lo que se cambie desde gestión se guarda
    aparte (textos.js) y se aplica encima. */
@@ -118,6 +119,9 @@ const AUTOMATICAS = { propuestas: "cursos", atajos: "accesos", programas: "progr
 
 export default function Inicio({ params }) {
   const [puntoActivo, setPuntoActivo] = useState(0);
+  const [diapositivaHero, setDiapositivaHero] = useState(0);
+  const [heroApuntado, setHeroApuntado] = useState(false);
+  const [heroEnfocado, setHeroEnfocado] = useState(false);
   const edicion = useEdicionTextos();
   const { inscripcionAbierta } = useAjustes();
   const programas = useProgramas();
@@ -153,6 +157,24 @@ export default function Inicio({ params }) {
     return () => observer.disconnect();
   }, [listaPuntos.length]);
   const guardada = usePaginaGuardada("inicio.pagina");
+  const puedeEditarHero = Boolean(edicion?.puede());
+
+  useEffect(() => {
+    if (
+      guardada ||
+      puedeEditarHero ||
+      heroApuntado ||
+      heroEnfocado ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    )
+      return;
+
+    const intervalo = window.setInterval(
+      () => setDiapositivaHero((actual) => (actual + 1) % 2),
+      5000,
+    );
+    return () => window.clearInterval(intervalo);
+  }, [guardada, puedeEditarHero, heroApuntado, heroEnfocado]);
 
   const tarjetasQueGiran = (
     <div className="facts">
@@ -431,51 +453,121 @@ export default function Inicio({ params }) {
 
   return (
     <main>
-      <section className="hero">
-        <div className="hero__card">
-          <Imagen id="inicio.hero.foto" className="hero__img" src={facade} alt="Fachada de la escuela" />
-          <div className="hero__velo" />
-          <div className="hero__contenido">
-            {piezas.map((pieza) => {
-              const b = bloquePieza(pieza);
+      <section className="hero" aria-label="Portada de Técnica 1" aria-roledescription="carrusel">
+        <div
+          className={`hero__card${diapositivaHero === 1 ? " hero__card--apk" : ""}`}
+          onMouseEnter={() => setHeroApuntado(true)}
+          onMouseLeave={() => setHeroApuntado(false)}
+          onFocusCapture={() => setHeroEnfocado(true)}
+          onBlurCapture={(event) => {
+            if (!event.currentTarget.contains(event.relatedTarget)) setHeroEnfocado(false);
+          }}
+        >
+          {diapositivaHero === 0 ? (
+            <>
+              <Imagen id="inicio.hero.foto" className="hero__img" src={facade} alt="Fachada de la escuela" />
+              <div className="hero__velo" />
+              <div className="hero__contenido">
+                {piezas.map((pieza) => {
+                  const b = bloquePieza(pieza);
 
-              if (pieza.id === "chip")
-                return (
-                  <Bloque key={pieza.id} {...b} como="p" className="hero__chip">
-                    <Imagen id="inicio.hero.logo" src={logo} alt="" />
-                    <Texto id="inicio.hero.chip">
-                      EDUCACIÓN TÉCNICA PÚBLICA · ESTEBAN ECHEVERRÍA
-                    </Texto>
-                  </Bloque>
-                );
+                  if (pieza.id === "chip")
+                    return (
+                      <Bloque key={pieza.id} {...b} como="p" className="hero__chip">
+                        <Imagen id="inicio.hero.logo" src={logo} alt="" />
+                        <Texto id="inicio.hero.chip">
+                          EDUCACIÓN TÉCNICA PÚBLICA · ESTEBAN ECHEVERRÍA
+                        </Texto>
+                      </Bloque>
+                    );
 
-              if (pieza.id === "titulo")
-                return (
-                  <Bloque key={pieza.id} {...b} como="h1" className="hero__titulo">
-                    <Texto id="inicio.hero.titulo">Técnica 1</Texto>
-                    <br />
-                    <Texto id="inicio.hero.destacado" clase="hero__destacado">
-                      Cecilia Berdichevsky
-                    </Texto>
-                  </Bloque>
-                );
+                  if (pieza.id === "titulo")
+                    return (
+                      <Bloque key={pieza.id} {...b} como="h1" className="hero__titulo">
+                        <Texto id="inicio.hero.titulo">Técnica 1</Texto>
+                        <br />
+                        <Texto id="inicio.hero.destacado" clase="hero__destacado">
+                          Cecilia Berdichevsky
+                        </Texto>
+                      </Bloque>
+                    );
 
-              if (pieza.id === "bajada")
-                return (
-                  <Bloque key={pieza.id} {...b} como="p" className="hero__bajada">
-                    <Texto id="inicio.hero.bajada">
-                      Un espacio para aprender, crear y transformar ideas en
-                      proyectos. Formación técnica, comunidad y futuro.
-                    </Texto>
-                  </Bloque>
-                );
+                  if (pieza.id === "bajada")
+                    return (
+                      <Bloque key={pieza.id} {...b} como="p" className="hero__bajada">
+                        <Texto id="inicio.hero.bajada">
+                          Un espacio para aprender, crear y transformar ideas en
+                          proyectos. Formación técnica, comunidad y futuro.
+                        </Texto>
+                      </Bloque>
+                    );
 
-              return (
-                <Dinamico key={pieza.id} id="botones">
-                  {botonesPortada(b)}
-                </Dinamico>
-              );
-            })}
+                  return (
+                    <Dinamico key={pieza.id} id="botones">
+                      {botonesPortada(b)}
+                    </Dinamico>
+                  );
+                })}
+              </div>
+            </>
+          ) : (
+            <>
+              <div className="hero__contenido hero__contenido--apk">
+                <p className="hero__chip">
+                  <img src={SCHOOL_LOGO_URL} alt="" />
+                  PRECE DIGITAL · APLICACIÓN OFICIAL
+                </p>
+                <h1 className="hero__titulo">
+                  Prece Digital
+                  <br />
+                  <span className="hero__destacado">en tu celular</span>
+                </h1>
+                <p className="hero__bajada">
+                  Descargá acá el APK oficial y consultá el tutorial paso a paso
+                  para instalarlo.
+                </p>
+                <div className="hero__acciones">
+                  <button className="pill" onClick={() => ir("/descargar")}>
+                    Descargar el APK
+                    <Icon icon="ph:download-simple" width={17} height={17} aria-hidden="true" />
+                  </button>
+                  <button className="pill pill--ghost" onClick={() => ir("/descargar")}>
+                    Consultar tutorial
+                    <Icon icon="ph:arrow-right" width={16} height={16} aria-hidden="true" />
+                  </button>
+                </div>
+              </div>
+              <img className="hero__app-logo" src={SCHOOL_LOGO_URL} alt="" aria-hidden="true" />
+            </>
+          )}
+
+          <div className="hero__controles" role="group" aria-label="Controles de la portada">
+            <button
+              className="hero__control"
+              type="button"
+              aria-label="Diapositiva anterior"
+              onClick={() => setDiapositivaHero((actual) => (actual + 1) % 2)}
+            >
+              <Icon icon="ph:caret-left" width={18} height={18} aria-hidden="true" />
+            </button>
+            {[0, 1].map((indice) => (
+              <button
+                className="hero__indicador"
+                key={indice}
+                type="button"
+                aria-label={indice === 0 ? "Portada de la escuela" : "Descargar Prece Digital"}
+                aria-pressed={diapositivaHero === indice}
+                onClick={() => setDiapositivaHero(indice)}
+              />
+            ))}
+            <button
+              className="hero__control"
+              type="button"
+              aria-label="Diapositiva siguiente"
+              onClick={() => setDiapositivaHero((actual) => (actual + 1) % 2)}
+            >
+              <Icon icon="ph:caret-right" width={18} height={18} aria-hidden="true" />
+            </button>
           </div>
         </div>
 
