@@ -16,6 +16,7 @@ import Evaluacion from "./src/pages/Evaluacion.jsx";
 import Previas from "./src/pages/Previas.jsx";
 import Novedades from "./src/pages/Novedades.jsx";
 import Inscripcion from "./src/pages/Inscripcion.jsx";
+import DescargarApp from "./src/pages/DescargarApp.jsx";
 import Tablero from "./src/pages/panel/Tablero.jsx";
 import Grilla from "./src/pages/panel/Grilla.jsx";
 import ProyectosPanel from "./src/pages/panel/ProyectosPanel.jsx";
@@ -50,6 +51,7 @@ const paginas = {
   "/previas": Previas,
   "/novedades": Novedades,
   "/inscripcion": Inscripcion,
+  "/descargar": DescargarApp,
   "/panel": Tablero,
   "/panel/grilla": Grilla,
   "/panel/proyectos": ProyectosPanel,
