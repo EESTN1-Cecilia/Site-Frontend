@@ -22,6 +22,7 @@ const enlacesPie = [
   ["/previas", "Intensificación/Previas"],
   ["/novedades", "Novedades"],
   ["/inscripcion", "Inscripción"],
+  ["/descargar", "Descargar aplicación"],
   ["/panel", "Sistema de gestión"],
 ];
 

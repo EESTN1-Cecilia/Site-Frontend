@@ -150,6 +150,7 @@ export const navItems = [
   ["/evaluacion", "Evaluación de saberes", "ph:clipboard-text"],
   ["/previas", "Intensificación/Previas", "ph:arrows-clockwise"],
   ["/novedades", "Novedades", "ph:megaphone"],
+  ["/descargar", "Descargar app", "ph:download-simple"],
   ["/panel", "Gestión", "ph:squares-four"],
 ];
 export const facts = [

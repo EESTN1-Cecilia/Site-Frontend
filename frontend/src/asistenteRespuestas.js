@@ -484,6 +484,20 @@ export const temas = [
     peso: 2,
   },
   {
+    id: "app-prece-digital",
+    titulo: "Descargar la app Prece Digital",
+    respuesta:
+      "Prece Digital es la aplicación oficial de Técnica 1 para celulares Android. La descargás desde la sección «Descargar aplicación» del sitio: ahí está el archivo APK, el paso a paso para instalarla, los permisos que pide y qué hacer si aparece un aviso de Play Protect. Es gratuita y no está en Google Play.",
+    ruta: "/descargar",
+    accion: "Ver cómo descargarla",
+    palabras: [
+      "app", "apps", "apk", "aplicacion", "aplicaciones", "descargar", "descargar aplicacion", "descargar app",
+      "descarga", "instalar", "instalar app", "celular", "android", "play protect", "permisos", "prece digital",
+      "prece", "mobile",
+    ],
+    peso: 4,
+  },
+  {
     id: "identidad",
     titulo: "Identidad de la escuela",
     respuesta:
@@ -688,7 +702,7 @@ export const temas = [
     id: "ayuda",
     titulo: "Qué puedo consultarle al asistente",
     respuesta:
-      "Puedo brindarte información sobre: contacto y correo, dirección y cómo llegar, horarios, carreras (Ciclo Básico, Informática y Programación) y sus preguntas frecuentes, taller y prácticas, inscripción y documentación, reserva para hermanos, boletín y notas, evaluación (TEA, TEP, TED), previas y mesas, novedades y programas hechos por alumnos.",
+      "Puedo brindarte información sobre: contacto y correo, dirección y cómo llegar, horarios, carreras (Ciclo Básico, Informática y Programación) y sus preguntas frecuentes, taller y prácticas, inscripción y documentación, reserva para hermanos, boletín y notas, evaluación (TEA, TEP, TED), previas y mesas, novedades, programas hechos por alumnos y cómo descargar la app Prece Digital.",
     palabras: ["ayuda", "ayudame", "que podes hacer", "que puedo preguntar", "temas", "opciones", "menu", "que sabes", "que sabes hacer", "para que sirve"],
     peso: 2,
   },
@@ -735,4 +749,4 @@ export function temasDeConsulta(consulta) {
 }
 
 export const SUGERENCIA =
-  "¿En qué te puedo ayudar? Podés preguntarme por «contacto», «horarios», «carreras», «inscripción», «boletín», «previas» o «novedades».";
+  "¿En qué te puedo ayudar? Podés preguntarme por «contacto», «horarios», «carreras», «inscripción», «boletín», «previas», «novedades» o «descargar la app».";
