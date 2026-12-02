@@ -2733,6 +2733,7 @@
 /* El lienzo es más angosto que la pantalla: los botones bajan de renglón en
    vez de pisar el logo, y todos quedan a mano para editarlos. */
 .header--vista .nav {
+  display: flex;
   flex-wrap: wrap;
   padding-top: 10px;
   padding-bottom: 10px;
