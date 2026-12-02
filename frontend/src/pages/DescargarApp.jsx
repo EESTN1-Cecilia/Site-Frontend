@@ -2,11 +2,10 @@ import { Icon } from "@iconify/react";
 import CirculosEncabezado from "../components/CirculosEncabezado.jsx";
 import { CORREO } from "../asistenteRespuestas.js";
 import "../styles/descargar.css";
+import { APK_URL } from "../data.js";
 
-/* El APK se sirve desde public/descargas/ (se copia tal cual al build).
-   Si se publica una versión nueva, actualizá el nombre del archivo y la
-   huella SHA-256 de abajo con la del nuevo installador. */
-const APK_URL = `${import.meta.env.BASE_URL}descargas/prece-digital-v0.1.0.apk`;
+/* El APK se descarga desde la página del build en Expo (cuenta tecnica1).
+   Si se publica una versión nueva, actualizá el link de abajo. */
 const SCHOOL_LOGO_URL = `${import.meta.env.BASE_URL}logo-escuela.png`;
 const SHA256 =
   "78FC4B61FA2AC795F1BB85322A22D488A74DDC0E3F48B98C5CD7A694368787DE";
@@ -168,7 +167,7 @@ export default function DescargarApp() {
             </dl>
           </div>
           <div className="apk__accion">
-            <a className="pill apk__boton" href={APK_URL} download="prece-digital-v0.1.0.apk">
+            <a className="pill apk__boton" href={APK_URL} target="_blank" rel="noopener noreferrer">
               <Icon icon="ph:download-simple" width={20} height={20} aria-hidden="true" />
               Descargar APK
             </a>
