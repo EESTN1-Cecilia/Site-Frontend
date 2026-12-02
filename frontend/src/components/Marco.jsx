@@ -43,7 +43,7 @@ export function Menu({ ruta, usuario, inscripcionAbierta, menuAbierto, setMenuAb
     </button>
   );
 
-  const enlaces = (
+  const enlacesNav = (
     <>
       {navItems
         .filter(([destino]) => destino !== "/panel")
@@ -58,25 +58,31 @@ export function Menu({ ruta, usuario, inscripcionAbierta, menuAbierto, setMenuAb
         navItems
           .filter(([destino]) => destino === "/panel")
           .map(([destino, label, icon]) => enlaceNav(destino, label, icon))}
-      {usuario ? (
-        <div className="sesion">
-          <span className="sesion__datos">
-            <span className="sesion__nombre">{usuario.nombre}</span>
-            <span className="sesion__rol">{nombrePerfil(usuario.rol)}</span>
-          </span>
-          <button className="sesion__salir" onClick={alSalir}>
-            <Icon icon="ph:sign-out" width={16} height={16} aria-hidden="true" />
-            Salir
-          </button>
-        </div>
-      ) : (
-        <>
-          <button className="cta" onClick={() => ir("/login")}>
-            <Texto id="inicio.menu.ingresar">Ingresar</Texto>
-            <Icon icon="ph:sign-in" width={15} height={15} aria-hidden="true" />
-          </button>
-        </>
-      )}
+    </>
+  );
+
+  const acceso = usuario ? (
+    <div className="sesion">
+      <span className="sesion__datos">
+        <span className="sesion__nombre">{usuario.nombre}</span>
+        <span className="sesion__rol">{nombrePerfil(usuario.rol)}</span>
+      </span>
+      <button className="sesion__salir" onClick={alSalir}>
+        <Icon icon="ph:sign-out" width={16} height={16} aria-hidden="true" />
+        Salir
+      </button>
+    </div>
+  ) : (
+    <button className="cta" onClick={() => ir("/login")}>
+      <Texto id="inicio.menu.ingresar">Ingresar</Texto>
+      <Icon icon="ph:sign-in" width={15} height={15} aria-hidden="true" />
+    </button>
+  );
+
+  const enlaces = (
+    <>
+      {enlacesNav}
+      {acceso}
     </>
   );
 
@@ -94,7 +100,8 @@ export function Menu({ ruta, usuario, inscripcionAbierta, menuAbierto, setMenuAb
             </span>
           </span>
         </button>
-        <div className="nav__links">{enlaces}</div>
+        <div className="nav__links">{enlacesNav}</div>
+        <div className="nav__acceso">{acceso}</div>
         <button
           className="menu-boton"
           aria-label="Abrir menú"

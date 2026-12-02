@@ -71,9 +71,10 @@ img {
 
 .nav {
   min-height: var(--alto-header);
-  display: flex;
+  max-width: 1600px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   align-items: center;
-  justify-content: space-between;
   gap: 16px;
 }
 
@@ -82,6 +83,7 @@ img {
   align-items: center;
   gap: 12px;
   flex-shrink: 0;
+  justify-self: start;
 }
 
 .marca__logo {
@@ -111,9 +113,14 @@ img {
   display: flex;
   align-items: center;
   gap: 6px;
-  flex: 1;
-  justify-content: flex-end;
+  justify-content: center;
   min-width: 0;
+}
+
+.nav__acceso {
+  display: flex;
+  align-items: center;
+  justify-self: end;
 }
 
 .nav__link {
@@ -1569,8 +1576,14 @@ img {
     display: none;
   }
 
+  .nav__acceso {
+    display: none;
+  }
+
   .menu-boton {
     display: flex;
+    grid-column: 3;
+    justify-self: end;
   }
 
   .menu-panel {
@@ -1807,7 +1820,7 @@ img {
 /* Con sesión iniciada el menú suma "Gestión" y los datos del usuario: el encabezado
    se corre hacia los bordes y compacta un poco los enlaces para que todo entre. */
 .nav--sesion {
-  max-width: calc(var(--ancho) + var(--margen) * 2 + 160px);
+  max-width: 1600px;
   padding: 0 var(--margen);
   gap: 20px;
 }
