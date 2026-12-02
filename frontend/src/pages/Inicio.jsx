@@ -11,7 +11,7 @@ import Texto, {
 } from "../components/Texto.jsx";
 import ZonaLibre from "../components/ZonaLibre.jsx";
 import { Dinamico, PaginaEditable, usePaginaGuardada } from "../components/PaginaEditable.jsx";
-import { courses, facade, logo, proposals } from "../data.js";
+import { APK_URL, courses, facade, logo, proposals } from "../data.js";
 import { useAjustes } from "../ajustes.js";
 import { useProgramas } from "../programas.js";
 import { dominio } from "../links.js";
@@ -527,10 +527,10 @@ export default function Inicio({ params }) {
                   para instalarlo.
                 </p>
                 <div className="hero__acciones">
-                  <button className="pill" onClick={() => ir("/descargar")}>
+                  <a className="pill" href={APK_URL} target="_blank" rel="noopener noreferrer">
                     Descargar el APK
                     <Icon icon="ph:download-simple" width={17} height={17} aria-hidden="true" />
-                  </button>
+                  </a>
                   <button className="pill pill--ghost" onClick={() => ir("/descargar")}>
                     Consultar tutorial
                     <Icon icon="ph:arrow-right" width={16} height={16} aria-hidden="true" />

@@ -208,3 +208,7 @@ export const proposals = [
     proposalImages[2],
   ],
 ];
+
+/* Página del build del APK de Prece Digital en Expo. Si sale una versión nueva, se cambia acá. */
+export const APK_URL =
+  "https://expo.dev/accounts/tecnica1/projects/prece-digital-alumno/builds/40e42636-86a3-4188-a7f9-6b3fa9e44509";
