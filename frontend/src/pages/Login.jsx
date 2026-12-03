@@ -47,7 +47,7 @@ export default function Login({ motivo }) {
           {[
             ["ph:student", "Alumnos y familias: previas y novedades."],
             ["ph:chalkboard-teacher", "Docentes: seguimiento curricular."],
-            ["ph:shield-check", "Dirección: permisos y publicación."],
+            ["ph:shield-check", "EMATP - Jefatura de Área - Equipo de Conducción: permisos y publicación."],
           ].map(([icono, texto]) => (
             <li key={texto}>
               <Icon icon={icono} width={18} height={18} aria-hidden="true" />
