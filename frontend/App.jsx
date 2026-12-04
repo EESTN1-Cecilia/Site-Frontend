@@ -148,7 +148,6 @@ function App() {
   const esPanel = camino.startsWith("/panel");
   /* Object.hasOwn: un hash como "#constructor" no es una página. */
   const Pagina = Object.hasOwn(paginas, camino) ? paginas[camino] : Inicio;
-  const esLogin = camino === "/login";
   const enVistaPrevia = params.has("preview");
 
   /* El panel es sólo para el personal: los alumnos ni lo ven en el menú. */
@@ -162,7 +161,6 @@ function App() {
     <SinAcceso usuario={usuario} />
   );
 
-  if (esLogin) return <LimiteDeError key={ruta}><Login /></LimiteDeError>;
   /* El televisor de los corredores: pantalla completa, sin menú ni sesión. */
   if (camino === "/tv") return <LimiteDeError key={ruta}><Pantalla params={params} /></LimiteDeError>;
 

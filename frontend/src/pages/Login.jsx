@@ -11,11 +11,19 @@ const PRECE_LOGO = "https://precedigital.eestn1.com/assets/prece-logo-horizontal
 const PRECE_SOPORTE = "digitalprece@gmail.com";
 const CLAVE_DESTINO = "login:destino";
 
+/* Cada ingreso es para un público distinto: Prece Digital, para alumnos y
+   personal; el sitio, sólo para el equipo directivo. */
+const DESTINOS = [
+  ["prece", "Prece Digital", "Alumnos y personal", "ph:users-three"],
+  ["sitio", "Sitio Técnica 1", "Equipo directivo", "ph:shield-check"],
+];
+
 function destinoGuardado() {
   try {
-    return localStorage.getItem(CLAVE_DESTINO) === "prece" ? "prece" : "sitio";
+    /* Por defecto, Prece Digital: es el ingreso de alumnos y personal. */
+    return localStorage.getItem(CLAVE_DESTINO) === "sitio" ? "sitio" : "prece";
   } catch {
-    return "sitio";
+    return "prece";
   }
 }
 
@@ -59,17 +67,18 @@ export default function Login({ motivo }) {
 
   const selector = (
     <div className="login__destino" role="group" aria-label="Dónde querés ingresar">
-      {[
-        ["sitio", "Sitio Técnica 1"],
-        ["prece", "Prece Digital"],
-      ].map(([valor, texto]) => (
+      {DESTINOS.map(([valor, texto, para, icono]) => (
         <button
           key={valor}
           type="button"
           aria-pressed={destino === valor}
           onClick={() => elegir(valor)}
         >
-          {texto}
+          <Icon icon={icono} width={18} height={18} aria-hidden="true" />
+          <span>
+            {texto}
+            <small>{para}</small>
+          </span>
         </button>
       ))}
     </div>
@@ -79,32 +88,53 @@ export default function Login({ motivo }) {
     <main className={`login${prece ? " login--prece" : ""}`}>
       {prece ? (
         <section className="login__marca">
+          <p className="login__publico">
+            <Icon icon="ph:users-three" width={16} height={16} aria-hidden="true" />
+            Para alumnos y personal de la escuela
+          </p>
           <h1 className="login__prece-logo">
             <img src={PRECE_LOGO} alt="Prece Digital" width="760" height="230" />
           </h1>
           <p className="login__prece-bajada">Sistema escolar de la Técnica 1</p>
           <p className="login__marca-texto">
-            Prece tiene su propio inicio de sesión. Se entra con el correo
-            institucional y la contraseña de Prece, que no son los del sitio.
+            Prece tiene su propio inicio de sesión. El personal entra con su
+            correo institucional y los alumnos con su usuario, siempre con la
+            contraseña de Prece, que no es la del sitio.
           </p>
+          <ul className="login__lista">
+            {[
+              ["ph:calendar-check", "Asistencia e inasistencias."],
+              ["ph:exam", "Calificaciones y boletín."],
+              ["ph:student", "Portal del alumno con su situación académica."],
+            ].map(([icono, texto]) => (
+              <li key={texto}>
+                <Icon icon={icono} width={18} height={18} aria-hidden="true" />
+                {texto}
+              </li>
+            ))}
+          </ul>
         </section>
       ) : (
         <section className="login__marca">
+          <p className="login__publico">
+            <Icon icon="ph:shield-check" width={16} height={16} aria-hidden="true" />
+            Sólo para el equipo directivo
+          </p>
           <img className="login__logo" src={logo} alt="Logo Técnica 1" />
           <h1 className="login__marca-titulo">
             Técnica 1
             <span>Cecilia Berdichevsky</span>
           </h1>
           <p className="login__marca-texto">
-            Un solo acceso para toda la escuela. Cada persona ve lo que le
-            corresponde: las familias, su información; el personal, su área de
-            gestión.
+            El ingreso al sitio es para el equipo directivo: desde acá se
+            publican las novedades, se editan las páginas y se administran las
+            cuentas.
           </p>
           <ul className="login__lista">
             {[
-              ["ph:student", "Alumnos y familias: previas y novedades."],
-              ["ph:chalkboard-teacher", "Docentes: seguimiento curricular."],
-              ["ph:shield-check", "Dirección: permisos y publicación."],
+              ["ph:megaphone", "Novedades y publicaciones."],
+              ["ph:pencil-simple-line", "Edición de las páginas del sitio."],
+              ["ph:key", "Cuentas y permisos."],
             ].map(([icono, texto]) => (
               <li key={texto}>
                 <Icon icon={icono} width={18} height={18} aria-hidden="true" />
@@ -121,8 +151,8 @@ export default function Login({ motivo }) {
             {selector}
             <h2 className="login__titulo">Ingresá a Prece Digital</h2>
             <p className="login__bajada">
-              Te llevamos a la página de Prece para que entres con tu correo
-              institucional.
+              Te llevamos a la página de Prece para que entres con tu cuenta de
+              alumno o de personal.
             </p>
 
             <a className="boton boton--primario boton--ancho" href={PRECE_LOGIN}>
@@ -138,9 +168,9 @@ export default function Login({ motivo }) {
         ) : (
           <form className="login__form" onSubmit={enviar}>
             {selector}
-            <h2 className="login__titulo">Ingresá a tu cuenta</h2>
+            <h2 className="login__titulo">Ingresá al sitio</h2>
             <p className="login__bajada">
-              Usá el DNI o el correo institucional que te dieron en la escuela.
+              Acceso del equipo directivo. Usá el DNI o el correo institucional.
             </p>
 
             {error && (
@@ -214,9 +244,8 @@ export default function Login({ motivo }) {
             {ayuda && (
               <p className="flash flash--info">
                 <Icon icon="ph:info" width={18} height={18} aria-hidden="true" />
-                Para recuperar el acceso acercate a secretaría con tu DNI. Si sos
-                personal de la escuela, Dirección puede ponerte una contraseña nueva
-                desde gestión.
+                Para recuperar el acceso, pedile a Dirección que te ponga una
+                contraseña nueva desde gestión.
               </p>
             )}
 
@@ -230,7 +259,10 @@ export default function Login({ motivo }) {
             </button>
 
             <p className="login__ayuda">
-              ¿Problemas para entrar? Acercate a secretaría con tu DNI.
+              ¿Sos alumno o docente?{" "}
+              <button type="button" onClick={() => elegir("prece")}>
+                Tu ingreso es por Prece Digital
+              </button>
             </p>
           </form>
         )}
