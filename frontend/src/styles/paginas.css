@@ -1612,16 +1612,40 @@
   display: grid;
   grid-template-columns: 1fr 1fr;
   min-height: 100vh;
+  /* El header del sitio es fijo: el login arranca debajo. */
+  padding-top: var(--alto-header);
+  /* Mientras los paneles se cruzan no aparece scroll horizontal. */
+  overflow: clip;
 }
 
 .login__marca {
   display: flex;
   flex-direction: column;
   justify-content: center;
+  align-items: flex-start;
   gap: 18px;
   padding: clamp(32px, 6vw, 72px);
-  background: linear-gradient(160deg, var(--bordo-oscuro), var(--rojo-institucional));
+  /* Dos halos suaves para que el panel no sea un bloque plano. */
+  background:
+    radial-gradient(70% 50% at 100% 0%, rgba(255, 255, 255, 0.1), transparent 70%),
+    radial-gradient(60% 45% at 0% 100%, rgba(0, 0, 0, 0.22), transparent 70%),
+    linear-gradient(160deg, var(--bordo-oscuro), var(--rojo-institucional));
   color: var(--blanco);
+}
+
+/* Para quién es cada ingreso. */
+.login__publico {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--blanco);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.2px;
 }
 
 .login__logo {
@@ -1671,14 +1695,19 @@
   align-items: center;
   justify-content: center;
   padding: clamp(32px, 6vw, 72px) var(--margen);
-  background: var(--blanco);
+  background: #f6f3f3;
 }
 
+/* El formulario va en una tarjeta. */
 .login__form {
   display: flex;
   flex-direction: column;
   gap: 16px;
-  width: min(420px, 100%);
+  width: min(440px, 100%);
+  padding: clamp(24px, 4vw, 36px);
+  border-radius: 24px;
+  background: var(--blanco);
+  box-shadow: 0 20px 50px rgba(92, 15, 15, 0.1);
 }
 
 .login__form .chip {
@@ -1757,29 +1786,54 @@
   text-align: center;
 }
 
-.login__ayuda a {
+.login__ayuda a,
+.login__ayuda button {
   color: inherit;
+  font: inherit;
   text-decoration: underline;
   text-underline-offset: 3px;
+}
+
+.login__ayuda button:hover {
+  color: var(--prece-noche, #0f1d32);
 }
 
 /* Selector de destino: Sitio Técnica 1 o Prece Digital. */
 .login__destino {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  padding: 4px;
+  gap: 4px;
+  padding: 5px;
   margin-bottom: 4px;
-  border-radius: 999px;
+  border-radius: 18px;
   background: var(--gris-claro);
 }
 
 .login__destino button {
-  padding: 9px 14px;
-  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 9px 12px;
+  border-radius: 14px;
   color: var(--gris-oscuro);
   font-size: 14px;
-  font-weight: 600;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: left;
   transition: background-color 0.2s, color 0.2s;
+}
+
+.login__destino button:not([aria-pressed="true"]):hover {
+  background: rgba(255, 255, 255, 0.6);
+}
+
+/* Debajo del nombre, para quién es. */
+.login__destino small {
+  display: block;
+  font-size: 11px;
+  font-weight: 500;
+  opacity: 0.8;
 }
 
 .login__destino button[aria-pressed="true"] {
@@ -1831,8 +1885,13 @@
   font-weight: 600;
 }
 
-.login--prece .login__marca-texto {
+.login--prece .login__marca-texto,
+.login--prece .login__lista li {
   color: #dbe3f4;
+}
+
+.login--prece .login__form {
+  box-shadow: 0 20px 50px rgba(15, 29, 50, 0.12);
 }
 
 .login--prece .login__titulo {
@@ -1879,6 +1938,11 @@
 
   .login__lista {
     display: none;
+  }
+
+  .login__destino button {
+    padding: 8px;
+    font-size: 13px;
   }
 
   /* Apilados no se cruzan: en Prece el formulario sube arriba. */
