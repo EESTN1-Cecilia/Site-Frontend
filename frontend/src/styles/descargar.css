@@ -105,6 +105,29 @@
   font-weight: 600;
 }
 
+.apk__qr {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  color: var(--gris-medio);
+  font-size: 12px;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.apk__qr img {
+  display: block;
+  width: 144px;
+  height: 144px;
+  border: 6px solid var(--blanco);
+  border-radius: 12px;
+}
+
+.apk__qr a:focus-visible {
+  outline: 2px solid var(--rojo-institucional);
+  outline-offset: 3px;
+}
+
 .apk__ayuda {
   color: var(--gris-medio);
   font-size: 12px;

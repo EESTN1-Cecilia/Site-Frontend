@@ -7,6 +7,7 @@ import { APK_URL } from "../data.js";
 /* El APK se descarga desde la página del build en Expo (cuenta tecnica1).
    Si se publica una versión nueva, actualizá el link de abajo. */
 const SCHOOL_LOGO_URL = `${import.meta.env.BASE_URL}logo-escuela.png`;
+const APK_QR_URL = `${import.meta.env.BASE_URL}descargas/qr-expo.png`;
 const SHA256 =
   "78FC4B61FA2AC795F1BB85322A22D488A74DDC0E3F48B98C5CD7A694368787DE";
 
@@ -154,7 +155,7 @@ export default function DescargarApp() {
             <dl className="apk__ficha">
               <div>
                 <dt>Versión</dt>
-                <dd>0.1.0</dd>
+                <dd>0.3.4</dd>
               </div>
               <div>
                 <dt>Tamaño</dt>
@@ -171,6 +172,12 @@ export default function DescargarApp() {
               <Icon icon="ph:download-simple" width={20} height={20} aria-hidden="true" />
               Descargar APK
             </a>
+            <div className="apk__qr">
+              <p>O escaneá el QR para abrir el build en Expo</p>
+              <a href={APK_URL} target="_blank" rel="noopener noreferrer">
+                <img src={APK_QR_URL} alt="Código QR de descarga de Prece Digital" />
+              </a>
+            </div>
             <p className="apk__ayuda">
               Si el navegador abre el archivo en vez de bajarlo, mantené presionado
               el enlace y elegí «Descargar enlace».
